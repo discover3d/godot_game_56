@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://x6qtfncciu4v"]
+
+[ext_resource type="Script" path="res://scenes/scripts/level.gd" id="1_6r08v"]
+[ext_resource type="PackedScene" uid="uid://x7h1cgjqsc07" path="res://scenes/player/player.tscn" id="3_hh8bg"]
+[ext_resource type="PackedScene" uid="uid://8qrx4p0os3pf" path="res://scenes/objects/gate.tscn" id="3_xrqvj"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_6r08v")
+
+[node name="Gate" parent="." instance=ExtResource("3_xrqvj")]
+position = Vector2(550, -667)
+
+[node name="Player" parent="." instance=ExtResource("3_hh8bg")]
+position = Vector2(573, 347)
+scale = Vector2(0.61, 0.61)
+
+[node name="Projectiles" type="Node2D" parent="."]
+
+[connection signal="gate_entered" from="Gate" to="." method="_on_gate_entered"]
+[connection signal="gate_exited" from="Gate" to="." method="_on_gate_exited"]
+[connection signal="grenade_launched" from="Player" to="." method="_on_player_grenade_launched"]
+[connection signal="laser_fired" from="Player" to="." method="_on_player_laser_fired"]

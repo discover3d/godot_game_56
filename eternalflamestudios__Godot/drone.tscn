@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgmmb4v2shj7g"]
+
+[ext_resource type="Script" path="res://scenes/scripts/drone.gd" id="1_3p1x6"]
+[ext_resource type="Texture2D" uid="uid://cny0jm38eofxy" path="res://resources/graphics/enemies/drone.png" id="1_bb36c"]
+
+[node name="Drone" type="CharacterBody2D"]
+script = ExtResource("1_3p1x6")
+
+[node name="DroneImage" type="Sprite2D" parent="."]
+position = Vector2(394, 197)
+texture = ExtResource("1_bb36c")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(394, 197)
+polygon = PackedVector2Array(12, -73.9, 12, -72.2, 20.3, -68.1, 23.2, -71, 30.5, -71, 34, -69.2, 34, -67.9, 55.9, -44, 67.1, -44, 141, -36.8, 141, -35.1, 146, -32.1, 146, -25.5, 143.8, -21.1, 153, -12.9, 153, -10, 155.7, -1, 153.3, -1, 150.3, 6, 145, 6, 145, 7, 123, 7, 123, 5.1, 120.8, 3.8, 110.5, 9, 101.1, 9, 75, 10.9, 75, 17.3, 69.5, 37, 68.3, 37, 57.3, 60, 55.9, 60, 50.9, 66, 48.7, 66, 43.7, 70, 39.8, 70, 36, 69.4, 9.3, 77, -10.3, 77, -52, 64.5, -52, 62.9, -60, 55.9, -60, 52.5, -70, 33.5, -70, 29.3, -73.4, 19, -76.9, 19, -114, 21.1, -114, 19.5, -117.6, 18.4, -121.2, 22, -127.8, 22, -150, 24.2, -150, 22.1, -153, 20.1, -153, 15.4, -154.4, 8, -152.7, 8, -151.6, 3, -149.9, 3, -144.2, -3.5, -149, -9.3, -149, -12.7, -144, -19, -140.1, -19, -64, -37.5, -43.8, -58, -41.6, -58, -36, -62, -36, -63.7, -29.9, -71, -27.3, -71, -19, -72.4, -19, -70.2, -18, -69.8, -5, -73.5, -5, -75.2)

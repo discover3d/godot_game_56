@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://d4fgqrbbx6lw0"]
+
+[ext_resource type="Script" path="res://script/mob.gd" id="1_8qbo4"]
+[ext_resource type="Texture2D" uid="uid://b13gkeaex1s44" path="res://art/enemyFlyingAlt_1.png" id="2_wkpt7"]
+[ext_resource type="Texture2D" uid="uid://dsgaxkrrfgms0" path="res://art/enemyFlyingAlt_2.png" id="3_u6kfs"]
+[ext_resource type="Texture2D" uid="uid://bgy41mym3ggb5" path="res://art/enemyWalking_1.png" id="4_lo5c8"]
+[ext_resource type="Texture2D" uid="uid://csom7cjinrbhx" path="res://art/enemyWalking_2.png" id="5_pye1x"]
+[ext_resource type="Texture2D" uid="uid://dwnatdkytb720" path="res://art/enemySwimming_1.png" id="6_tydm2"]
+[ext_resource type="Texture2D" uid="uid://bmftxmko8kwc1" path="res://art/enemySwimming_2.png" id="7_h1va6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fbs16"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wkpt7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u6kfs")
+}],
+"loop": true,
+"name": &"ghost",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_lo5c8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_pye1x")
+}],
+"loop": true,
+"name": &"skeleton",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_tydm2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_h1va6")
+}],
+"loop": true,
+"name": &"slime",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4v3ys"]
+radius = 5.8
+height = 16.4
+
+[node name="Mob" type="RigidBody2D"]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_8qbo4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_fbs16")
+animation = &"skeleton"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_4v3ys")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="CollisionShape2D"]
+
+[connection signal="screen_exited" from="CollisionShape2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
